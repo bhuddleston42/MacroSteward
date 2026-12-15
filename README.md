@@ -19,6 +19,6 @@ Built from **WoW Forever’s own item and spell data**, with 350 supported items
 
 You can also click **Macro Steward** beside the game's **Macros** window or type `/mstew`. The full command is `/macrosteward`.
 
-**What's a broker?** It's a small icon you can put on a data bar. Click the potion icon to open Macro Steward. In **Ellesmere UI**, choose **Macro Steward** under **Data Bars → Broker Plugin**. In **Daylight**, choose it in an **Info Panel → Data Texts** slot. The same picker name works in **Broker Warden**, **Titan Panel**, and **Bazooka**.
+**What's a broker?** It's a small icon you can put on a data bar. Click the potion icon to open Macro Steward. In **Ellesmere UI**, choose **Macro Steward** under **Data Bars → Broker Plugin**. In **Daylight**, choose it in an **Info Panel → Data Texts** slot. The same picker name works in **Broker Steward**, **Titan Panel**, and **Bazooka**.
 
 Addons are a personal choice. If you’d like another take on the one-button heal, we recommend **Auto Potion** by **ollidiemaus**. We’ve used it ourselves, and we appreciate how it keeps Healthstones, potions, and class heals close at hand. It also supports several versions of WoW. [Check out Auto Potion on CurseForge.](https://www.curseforge.com/wow/addons/auto-potion)
