@@ -6,8 +6,8 @@ local function widget()
   function w:SetChecked(x) self.checked=x end
   function w:GetChecked() return self.checked end
   function w:SetScript(k,f) self.scripts[k]=f end
-  function w:RegisterEvent(e) events[e]=self end
-  function w:UnregisterEvent(e) events[e]=nil end
+  function w:RegisterEvent(e) events[e]=events[e] or {};events[e][self]=true end
+  function w:UnregisterEvent(e) events[e][self]=nil end
   function w:CreateFontString() return widget() end
   function w:IsShown() return true end
   return setmetatable(w,{__index=function() return noop end})
@@ -17,7 +17,9 @@ Settings={RegisterCanvasLayoutCategory=function(p) panel=p;return {GetID=functio
  RegisterAddOnCategory=noop,OpenToCategory=function(id)assert(id==1);panel.scripts.OnShow() end}
 C_Timer={After=function(_,f)timers[#timers+1]=f end,NewTimer=function()return {Cancel=noop} end}
 function flush() local pending=timers;timers={};for _,f in ipairs(pending)do f() end end
-function event(e,...)events[e].scripts.OnEvent(events[e],e,...) end
+function event(e,...)for frame in pairs(events[e])do frame.scripts.OnEvent(frame,e,...) end end
+UnitGUID=function()return "Test-1" end
+UnitName=function()return "Mage" end
 GetTime=function()return 50 end;UnitLevel=function()return 60 end
 UnitClass=function()return class,class,class=="MAGE" and 8 or 1 end
 GetZoneText=function()return area end;GetRealZoneText=GetZoneText;GetSubZoneText=GetZoneText
@@ -47,6 +49,8 @@ for line in io.lines("MacroSteward.toc") do
     if path then assert(loadfile((path:gsub("\\", "/"))))("MacroSteward", kit) end
 end
 event("ADDON_LOADED","MacroSteward");event("PLAYER_LOGIN");event("PLAYER_ENTERING_WORLD");flush()
+assert(controls["Profiles"].scripts.OnClick==kit.ShowProfiles)
+assert(MacroStewardProfilesDB.assignments["Test-1"]=="Mage")
 assert(not next(saved))
 bag={5205,5512,216619,1113,159,5350,1251,5514,2455};known[5504]="Conjure Water"
 MacroSteward_Open()

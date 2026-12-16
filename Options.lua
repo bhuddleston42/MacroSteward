@@ -98,6 +98,7 @@ function kit.Draw()
 end
 panel:SetScript("OnShow", function() kit.Refresh() kit.Draw() end)
 function kit.RegisterOptions()
+    if kit.ShowProfiles then button(panel,"Profiles",110,320,-16,kit.ShowProfiles) end
     category = Settings.RegisterCanvasLayoutCategory(panel, panel.name)
     Settings.RegisterAddOnCategory(category)
 

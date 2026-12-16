@@ -22,3 +22,9 @@ You can also click **Macro Steward** beside the game's **Macros** window or type
 **What's a broker?** It's a small icon you can put on a data bar. Click the potion icon to open Macro Steward. In **Ellesmere UI**, choose **Macro Steward** under **Data Bars → Broker Plugin**. In **Daylight**, choose it in an **Info Panel → Data Texts** slot. The same picker name works in **Broker Steward**, **Titan Panel**, and **Bazooka**.
 
 Addons are a personal choice. If you’d like another take on the one-button heal, we recommend **Auto Potion** by **ollidiemaus**. We’ve used it ourselves, and we appreciate how it keeps Healthstones, potions, and class heals close at hand. It also supports several versions of WoW. [Check out Auto Potion on CurseForge.](https://www.curseforge.com/wow/addons/auto-potion)
+
+## Named settings profiles
+
+Open **Profiles** to save macro rules and enabled macros. Each character starts with a separate profile. Choose a profile under **Current profile** to share future edits. **Copy from** replaces the active settings once. Use **Save as** first if you want a separate copy. Switching profiles takes effect in game.
+
+Rules and enabled macros transfer. Macro Steward rebuilds enabled macros from this character's supplies.
