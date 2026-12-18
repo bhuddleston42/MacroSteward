@@ -51,17 +51,23 @@ local function better(a, b, key, opts)
 end
 
 function kit.Select(bag, key, opts, gemsSeparate)
-    local best, ordinary
+    local best, ordinary, reserve
     local score = key == "gem" and "mana" or key
     for _, item in ipairs(bag) do
         local d = item.data
         local allow = d[score] and d[score] > 0 and (not d.conjured or opts.conjured ~= "never")
             and (not d.buff or opts.buff) and (opts.mixed or not (d.heal and d.mana))
             and (key ~= "gem" or d.gem) and (key ~= "mana" or not (d.gem and gemsSeparate))
-        if allow then
+        -- Keep Student Fodder out of both normal and Alt rankings.
+        if allow and item.id == 216619 then
+            reserve = item
+        elseif allow then
             if better(item, best, score, opts) then best = item end
             if not d.conjured and better(item, ordinary, score, opts) then ordinary = item end
         end
+    end
+    if reserve and (not best or (reserve.ready and not best.ready)) then
+        return reserve, nil
     end
     return best, ordinary
 end

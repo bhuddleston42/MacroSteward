@@ -4,7 +4,9 @@
 
 ![Macro Steward consumable buttons on a mage](assets/Macro-Steward-Mage.png)
 
-Picked up a Sprouted Frond? Your heal button knows it can heal you, even while you’re targeting an enemy. Got a Healthstone from a warlock? Use the stone first and save your potion. Found some Student Fodder? Macro Steward knows how much it heals *right now* and counts the healing over time separately.
+Picked up a Sprouted Frond? Your heal button knows it can heal you, even while you’re targeting an enemy. Got a Healthstone from a warlock? Use the stone first and save your potion.
+
+**Student Fodder is a last resort.** When the macros refresh, Heal and Mana each prefer any other eligible item that’s ready. If the alternatives are on cooldown or gone, that button can use Student Fodder. Alt never selects it while another option is ready. Turning off **Use health + mana items** excludes it entirely.
 
 Macro Steward builds consumable macros for your WoW Forever character and updates them as your bags and spellbook change. Choose your buttons once. New supplies can earn a spot without you looking up an item ID or editing a macro.
 
