@@ -30,3 +30,7 @@ Addons are a personal choice. If you’d like another take on the one-button hea
 Open **Profiles** to save macro rules and enabled macros. Each character starts with a separate profile. Choose a profile under **Current profile** to share future edits. **Copy from** replaces the active settings once. Use **Save as** first if you want a separate copy. Switching profiles takes effect in game.
 
 Rules and enabled macros transfer. Macro Steward rebuilds enabled macros from this character's supplies.
+
+## UI support
+
+The **Profiles** window automatically matches **Daylight**, **Ellesmere UI** or **ForeverForge UI**. With the standard **Blizzard UI**, it uses Blizzard controls. Your action bars keep their own button skins.
