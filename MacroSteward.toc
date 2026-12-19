@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Macro Steward
 ## Notes: Builds character macros for healing, mana, bandaging, food and drink.
-## Version: 0.2.1
+## Version: 0.3.0
 ## SavedVariables: MacroStewardProfilesDB
 ## SavedVariablesPerCharacter: MacroStewardOptions
 ## IconTexture: Interface\Icons\INV_Potion_51

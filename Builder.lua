@@ -73,10 +73,16 @@ function kit.Select(bag, key, opts, gemsSeparate)
 end
 
 function kit.Build(key, bag, opts, class, knownName, gemsSeparate)
-    local lines = {"#showtooltip", kit.marker}
+    local lines, choices = {"#showtooltip", kit.marker}, {}
     local resting = key == "meal" or key == "food" or key == "drink"
-    local function use(item, condition)
-        if item then lines[#lines+1] = "/use [" .. condition .. "@player] item:" .. item.id end
+    local function use(item, condition, alternate)
+        if item then
+            lines[#lines+1] = "/use [" .. condition .. "@player] item:" .. item.id
+            local choice = {id=item.id, alternate=alternate}
+            -- The Alt line comes first in the macro, but follows the primary item on hover.
+            if choices[1] and choices[1].alternate then table.insert(choices,1,choice)
+            else choices[#choices+1] = choice end
+        end
     end
     if key == "meal" then
         local food = kit.Select(bag, "food", opts)
@@ -90,8 +96,8 @@ function kit.Build(key, bag, opts, class, knownName, gemsSeparate)
         if spell then lines[#lines+1] = "/cast [mod:shift,@player] " .. spell end
         local condition = resting and "nocombat," or ""
         if spell then condition = condition .. "nomod:shift," end
-        if alternate then use(ordinary, condition .. "mod:alt,") end
+        if alternate then use(ordinary, condition .. "mod:alt,", true) end
         use(item, condition .. (alternate and "nomod:alt," or ""))
     end
-    return table.concat(lines, "\n")
+    return table.concat(lines, "\n"), choices
 end

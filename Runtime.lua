@@ -93,8 +93,10 @@ function kit.Refresh()
     local _, class = UnitClass("player")
     for _, def in ipairs(kit.macros) do
         if kit.Applicable(def, class) then
-            local body = kit.Build(def.key, bag, kit.options, class, knownName, kit.options.enabled.gem)
-            kit.rows[def.key] = maintain(def, body, kit.options.enabled[def.key])
+            local body, choices = kit.Build(def.key, bag, kit.options, class, knownName, kit.options.enabled.gem)
+            local row = maintain(def, body, kit.options.enabled[def.key])
+            row.choices = choices
+            kit.rows[def.key] = row
         end
     end
     if wake then expiry = C_Timer.NewTimer(wake + 0.1, kit.Schedule) end

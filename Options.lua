@@ -97,6 +97,36 @@ function kit.Draw()
     end
 end
 panel:SetScript("OnShow", function() kit.Refresh() kit.Draw() end)
+-- Show what was actually written. Hovering must never rebuild a macro.
+local function showKits(tip)
+    if not kit.options then tip:AddLine("Waiting for character data.") return end
+    local enabled = 0
+    if InCombatLockdown() then tip:AddLine("Choices update after combat.", 1,.75,.25) end
+    for _,def in ipairs(macrosForClass()) do
+        if kit.options.enabled[def.key] then
+            enabled = enabled + 1
+            local row = kit.rows[def.key]
+            if not row or row.status ~= "Ready" then
+                tip:AddDoubleLine(def.name, row and row.status or "Opening…", 1,1,1, 1,.72,.28)
+            else
+                local label = def.name
+                for _,choice in ipairs(row.choices or {}) do
+                    local id = choice.id
+                    local name = (C_Item.GetItemNameByID or C_Item.GetItemInfo)(id) or ("Item "..id)
+                    local count = C_Item.GetItemCount(id)
+                    if issecretvalue and issecretvalue(count) then count = nil end
+                    local value = name.." × "..(count or "?")
+                    tip:AddDoubleLine(choice.alternate and "   Alt" or label, value, 1,1,1,
+                        count==0 and 1 or .55, count==0 and .55 or 1, .55)
+                    if not choice.alternate then label = "" end
+                end
+                if label ~= "" then tip:AddDoubleLine(label,"Shift ability only",1,1,1,1,.72,.28) end
+            end
+        end
+    end
+    if enabled == 0 then tip:AddLine("No macros enabled.", .8,.85,.9) end
+end
+
 function kit.RegisterOptions()
     if kit.ShowProfiles then button(panel,"Profiles",110,320,-16,kit.ShowProfiles) end
     category = Settings.RegisterCanvasLayoutCategory(panel, panel.name)
@@ -109,7 +139,8 @@ function kit.RegisterOptions()
         icon = "Interface\\Icons\\INV_Potion_51",
         OnClick = MacroSteward_Open,
         OnTooltipShow = function(tip)
-            tip:AddLine(panel.name)
+            if not tip.NumLines or tip:NumLines()==0 then tip:AddLine(panel.name) end
+            if tip.AddDoubleLine then showKits(tip) end
             tip:AddLine("Click to choose your consumable macros.", 1, 1, 1)
         end,
     })
