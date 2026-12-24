@@ -129,6 +129,7 @@ end
 
 function kit.RegisterOptions()
     if kit.ShowProfiles then button(panel,"Profiles",110,320,-16,kit.ShowProfiles) end
+    if kit.ShowWhatsNew then button(panel,"What's New",110,202,-16,kit.ShowWhatsNew) end
     category = Settings.RegisterCanvasLayoutCategory(panel, panel.name)
     Settings.RegisterAddOnCategory(category)
 

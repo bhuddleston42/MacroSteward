@@ -1,3 +1,9 @@
+## 0.3.1
+
+### New
+
+- Open **What's New** in settings to read recent changes in game.
+
 ## 0.3.0
 
 - Hover over Macro Steward to check the items selected for each enabled kit, bag counts, alternate choices and problems with supplies or macros.
